@@ -2249,6 +2249,11 @@ export function GestionInscripcionesPage({
           format: (v, row) => v || row?.idCurso || '',
         },
         {
+          key: 'cursoPosterior',
+          header: 'CURSO POSTERIOR',
+          format: (v) => v || '',
+        },
+        {
           key: 'nombreLinea',
           header: 'Línea',
           format: (v, row) => v || row?.lineaId || '',
@@ -2361,7 +2366,7 @@ export function GestionInscripcionesPage({
   const rows = listQuery.data?.inscritos || [];
   const meta = listQuery.data?.meta || { page: 1, totalPages: 1, total: 0 };
   const camposLista = listQuery.data?.camposLista || [];
-  const tableColSpan = 11 + camposLista.length;
+  const tableColSpan = 12 + camposLista.length;
   const showSidebar = !excludeTipo1 || Boolean(effectiveTipo);
 
   const colStyle = (key) => {
@@ -2751,6 +2756,7 @@ export function GestionInscripcionesPage({
                   <SortableTh
                     label="Participante"
                     column="participante"
+                    className="att-gestion-col--sticky-participante"
                     sort={sort.sort}
                     dir={sort.dir}
                     width={colWidths.participante}
@@ -2772,6 +2778,25 @@ export function GestionInscripcionesPage({
                       setPage(1);
                     }}
                   />
+                  <th
+                    className="att-gestion-th-resizable att-gestion-col--curso-siguiente"
+                    style={colStyle('cursoSiguiente')}
+                    title="Nombre del curso posterior"
+                  >
+                    <span className="att-gestion-th-label">CURSO POSTERIOR</span>
+                    <span
+                      className="att-gestion-col-resizer"
+                      role="separator"
+                      aria-orientation="vertical"
+                      aria-label="Redimensionar columna CURSO POSTERIOR"
+                      title="Arrastrar para cambiar el ancho"
+                      onPointerDown={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        onColResizeStart('cursoSiguiente', e);
+                      }}
+                    />
+                  </th>
                   <SortableTh
                     label="Estado"
                     column="estado"
@@ -2896,7 +2921,11 @@ export function GestionInscripcionesPage({
                     <td className="text-nowrap" style={colStyle('fecha')} data-label="Fecha">
                       {formatFechaCorta(row.fechaInscripcion)}
                     </td>
-                    <td style={colStyle('participante')} data-label="Participante">
+                    <td
+                      className="att-gestion-col--sticky-participante"
+                      style={colStyle('participante')}
+                      data-label="Participante"
+                    >
                       <div className="fw-semibold att-gestion-cell-clip">{row.nombreParticipante || '—'}</div>
                       <div className="small text-muted att-gestion-cell-clip">{row.documentoParticipante}</div>
                       {row.esEquipos ? (
@@ -2908,6 +2937,16 @@ export function GestionInscripcionesPage({
                     <td style={colStyle('curso')} data-label="Curso">
                       <div className="att-gestion-cell-clip">{row.nombreCurso || row.idCurso}</div>
                       <div className="small text-muted att-gestion-cell-clip">{row.idCurso}</div>
+                    </td>
+                    <td
+                      className="att-gestion-cell-clip att-gestion-col--curso-siguiente"
+                      style={colStyle('cursoSiguiente')}
+                      data-label="CURSO POSTERIOR"
+                      title={row.cursoPosterior || ''}
+                    >
+                      <div className="att-gestion-cell-clip">
+                        {row.cursoPosterior || '—'}
+                      </div>
                     </td>
                     <td style={colStyle('estado')} data-label="Estado">
                       <span className="badge text-bg-light border">{row.estado}</span>

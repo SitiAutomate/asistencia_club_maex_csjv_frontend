@@ -6,6 +6,7 @@ export const DEFAULT_INSCRIPCIONES_COL_WIDTHS = {
   fecha: 86,
   participante: 150,
   curso: 130,
+  cursoSiguiente: 148,
   estado: 92,
   mes: 70,
   anio: 52,

@@ -319,6 +319,39 @@ body.att-col-resizing iframe {
   z-index: 2;
 }
 
+/* Columna Participante fija al hacer scroll horizontal */
+.att-gestion-table th.att-gestion-col--sticky-participante,
+.att-gestion-table td.att-gestion-col--sticky-participante {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  background: #fff;
+  box-shadow: 6px 0 8px -8px rgba(15, 39, 71, 0.28);
+}
+
+.att-gestion-table thead th.att-gestion-col--sticky-participante {
+  background: #eef1f6;
+  z-index: 4;
+}
+
+.att-gestion-table.table-hover > tbody > tr:hover > td.att-gestion-col--sticky-participante {
+  background: #f3f4f6;
+}
+
+/* Curso posterior: fondo gris claro para distinguirlo */
+.att-gestion-table th.att-gestion-col--curso-siguiente,
+.att-gestion-table td.att-gestion-col--curso-siguiente {
+  background: #f3f4f6;
+}
+
+.att-gestion-table thead th.att-gestion-col--curso-siguiente {
+  background: #e5e7eb;
+}
+
+.att-gestion-table.table-hover > tbody > tr:hover > td.att-gestion-col--curso-siguiente {
+  background: #eceef1;
+}
+
 .att-gestion-table tbody td.att-gestion-extra-col,
 .att-gestion-table thead th.att-gestion-extra-col {
   white-space: nowrap;
@@ -2334,11 +2367,18 @@ body.att-col-resizing iframe {
   }
 
   .att-gestion-page .att-admin-table-wrap--mobile-safe .att-gestion-actions-col,
-  .att-gestion-page .att-admin-table-wrap--mobile-safe td.att-gestion-actions-col {
+  .att-gestion-page .att-admin-table-wrap--mobile-safe td.att-gestion-actions-col,
+  .att-gestion-page .att-admin-table-wrap--mobile-safe .att-gestion-col--sticky-participante,
+  .att-gestion-page .att-admin-table-wrap--mobile-safe td.att-gestion-col--sticky-participante {
     position: static !important;
     width: auto !important;
     box-shadow: none;
     text-align: left;
+    background: transparent;
+  }
+
+  .att-gestion-page .att-admin-table-wrap--mobile-safe .att-gestion-col--curso-siguiente,
+  .att-gestion-page .att-admin-table-wrap--mobile-safe td.att-gestion-col--curso-siguiente {
     background: transparent;
   }
 
